@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap');
+
+body {
+    font-family: 'Source Code Pro', monospace;
+    background-color: #0a0a0a;
+    color: #00ff00;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.terminal {
+    border: 1px solid #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+    backdrop-filter: blur(2px);
+}
+
+.cursor {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* Hide native input cursor */
+#typing-input {
+    caret-color: transparent;
+}
+
+.typed-correct {
+    color: #00ff00;
+}
+
+.typed-incorrect {
+    color: #ff0000;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.current-char {
+    background-color: rgba(0, 255, 0, 0.2);
+    border-radius: 2px;
+    box-shadow: 0 0 4px #00ff00;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #00ff00, #00cc00);
+    transition: width 0.05s linear;
+}
+
+.hacker-text {
+    animation: glitch 1s linear infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 0.05em 0 0 #00ff00, -0.05em -0.025em 0 #ff0000; }
+    14% { text-shadow: 0.05em 0 0 #00ff00, -0.05em -0.025em 0 #ff0000; }
+    15% { text-shadow: -0.05em -0.025em 0 #00ff00, 0.025em 0.025em 0 #ff0000; }
+    49% { text-shadow: -0.05em -0.025em 0 #00ff00, 0.025em 0.025em 0 #ff0000; }
+    50% { text-shadow: 0.025em 0.05em 0 #00ff00, 0.05em 0 0 #ff0000; }
+    99% { text-shadow: 0.025em 0.05em 0 #00ff00, 0.05em 0 0 #ff0000; }
+    100% { text-shadow: -0.025em 0 0 #00ff00, -0.025em -0.025em 0 #ff0000; }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border-radius: 3px;
+}
